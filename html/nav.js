@@ -489,10 +489,9 @@
     };
   }
 
-  function adcToMyoVolt(adc, k_sensetive) {
+  function adcToMyoVolt(adc) {
     if (adc == null || isNaN(adc)) return null;
-    if (k_sensetive == null || isNaN(k_sensetive)) k_sensetive = 1;
-    var volts = adc * 3.3 * 7.1 / (4.7 * 4095) * k_sensetive;
+    var volts = adc * 3.3 * 7.1 / (4.7 * 4095);
     if (volts > 5) volts = 5;
     return volts;
   }
@@ -507,7 +506,7 @@
     var view = new DataView(new ArrayBuffer(41));
     var coefficient1 = Math.round(Number(k1 == null ? (source.k1 == null ? 1 : source.k1) : k1) * 10) / 10;
     var coefficient2 = Math.round(Number(k2 == null ? (source.k2 == null ? 1 : source.k2) : k2) * 10) / 10;
-    if (coefficient1 < 0 || coefficient1 > 1 || coefficient2 < 0 || coefficient2 > 1) throw new Error("Коэффициент миодатчика должен быть от 0.0 до 1.0");
+    if (coefficient1 < 0 || coefficient1 > 5 || coefficient2 < 0 || coefficient2 > 5) throw new Error("Коэффициент миодатчика должен быть от 0.0 до 5.0");
     view.setUint8(0, state & 255);
     view.setUint8(1, (source.grip || 0) & 255);
     view.setInt8(2, source.myoMode || 0);
@@ -1715,7 +1714,7 @@
     return out;
   }
 
-  // Формат миокоэффициента: X.Y (одна цифра, точка, одна цифра), 0.0 ... 1.0
+  // Формат миокоэффициента: X.Y (одна цифра, точка, одна цифра), 0.0 ... 5.0
   function cleanMyoKInput(value) {
     var text = String(value || "").replace(/,/g, ".");
     var out = "";
@@ -1745,9 +1744,9 @@
   function withinSensitivity(text) {
     if (text === "" || text === ".") return true;
     if (!/^\d\.?\d?$/.test(text)) return false;
-    if (text.charAt(text.length - 1) === ".") return text.charAt(0) === "0" || text.charAt(0) === "1";
+    if (text.charAt(text.length - 1) === ".") return text.charAt(0) >= "0" && text.charAt(0) <= "5";
     var value = parseFloat(text);
-    return !isNaN(value) && value >= 0 && value <= 1;
+    return !isNaN(value) && value >= 0 && value <= 5;
   }
 
   function isMyoKFormat(text) {
@@ -2313,8 +2312,8 @@
     var dt = Math.min(0.05, Math.max(0.001, (ts - lostVega.lastTs) / 1000));
     lostVega.lastTs = ts;
 
-    var m1 = adcToMyoVolt(bleState.myo1, bleState.k1) || 0;
-    var m2 = adcToMyoVolt(bleState.myo2, bleState.k2) || 0;
+    var m1 = adcToMyoVolt(bleState.myo1) || 0;
+    var m2 = adcToMyoVolt(bleState.myo2) || 0;
     var m1Val = lostVega.view.querySelector("[data-lv-m1-val]");
     var m2Val = lostVega.view.querySelector("[data-lv-m2-val]");
     var m1Bar = lostVega.view.querySelector("[data-lv-m1-bar]");
@@ -3442,8 +3441,8 @@
     var vbat = packet && packet.vbat != null ? packet.vbat : bleState.vbat;
     chartSamples.push({
       t: now,
-      myo1: adcToMyoVolt(myo1, bleState.k1),
-      myo2: adcToMyoVolt(myo2, bleState.k2),
+      myo1: adcToMyoVolt(myo1),
+      myo2: adcToMyoVolt(myo2),
       battery: adcToCellVolt(vbat)
     });
     var keep = chartWindowSec * 1000 + 800;
@@ -3534,8 +3533,8 @@
     var myo1 = document.getElementById("34_775");
     var myo2 = document.getElementById("34_776");
     var akb = document.getElementById("34_777");
-    var myo1V = adcToMyoVolt(bleState.myo1, bleState.k1);
-    var myo2V = adcToMyoVolt(bleState.myo2, bleState.k2);
+    var myo1V = adcToMyoVolt(bleState.myo1);
+    var myo2V = adcToMyoVolt(bleState.myo2);
     var cellV = adcToCellVolt(bleState.vbat);
     if (myo1 && myo1V != null) myo1.textContent = "MYO-1: " + myo1V.toFixed(1) + " В";
     if (myo2 && myo2V != null) myo2.textContent = "MYO-2: " + myo2V.toFixed(1) + " В";
@@ -3568,7 +3567,7 @@
       "Введите значение параметра MYO-" + sensor,
       "Формат: 0.4",
       "Отправить",
-      "Формат: цифра.цифра (0.0 ... 1.0)",
+      "Формат: цифра.цифра (0.0 ... 5.0)",
       true
     );
     var field = document.querySelector("#vega-stub [data-vega-stub-field]");
