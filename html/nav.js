@@ -1953,6 +1953,14 @@
   var gripMapWidthRem = 42;
   var gripMapMoved = false;
 
+  function gripMapMaxRem() {
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    if (rem < 1) rem = 16;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var maxCssWidth = Math.min(1600, Math.floor(4096 / dpr / 1.445));
+    return Math.max(26, Math.floor(maxCssWidth / rem));
+  }
+
   function bindGripMapPinch() {
     var scroll = document.getElementById("vega-map-scroll");
     var canvas = document.getElementById("vega-map-canvas");
@@ -1989,7 +1997,7 @@
         gripMapMoved = true;
         event.preventDefault();
         var ratio = touchDist(event.touches) / startDist;
-        lastRem = Math.max(20, Math.min(140, Math.round(startRem * ratio)));
+        lastRem = Math.max(20, Math.min(gripMapMaxRem(), Math.round(startRem * ratio)));
         if (lastRem <= 20) {
           canvas.classList.add("is-fit");
           canvas.style.width = "";
@@ -2008,7 +2016,11 @@
   }
 
   function mountGripMap() {
-    gripMapWidthRem = 42;
+    var canvas = document.getElementById("vega-map-canvas");
+    gripMapWidthRem = Math.min(42, gripMapMaxRem());
+    if (canvas && !canvas.classList.contains("is-fit")) {
+      canvas.style.width = gripMapWidthRem + "rem";
+    }
     bindGripMapPinch();
     paintGripMap();
   }
@@ -2021,8 +2033,9 @@
       canvas.classList.add("is-fit");
       canvas.style.width = "";
     } else {
+      var maxRem = gripMapMaxRem();
       var base = gripMapWidthRem || 20;
-      gripMapWidthRem = action === "in" ? Math.min(140, base + 16) : Math.max(20, base - 16);
+      gripMapWidthRem = action === "in" ? Math.min(maxRem, base + 16) : Math.max(20, base - 16);
       if (gripMapWidthRem <= 20) {
         gripMapWidthRem = 0;
         canvas.classList.add("is-fit");

@@ -18,7 +18,7 @@
     .gm-btn { flex: 1; height: 2.15rem; border-radius: 0.5rem; border: 0.09rem solid #222; background: #fefefe; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .gm-btn p { font-family: "Roboto-Medium", sans-serif; font-size: 0.75rem; font-weight: 500; color: #222; pointer-events: none; }
     .gm-scroll { margin-top: 0.5rem; width: 100%; max-height: 62svh; overflow: auto; border: 0.0625rem solid rgba(34,34,34,0.22); border-radius: 0.75rem; background: #fff; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
-    .gm-canvas { position: relative; width: 42rem; }
+    .gm-canvas { position: relative; width: 42rem; max-width: 1600px; }
     .gm-canvas.is-fit { width: 100% !important; }
     .gm-map-svg { display: block; width: 100%; height: auto; }
     .tabbar { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; width: 22.5rem; height: 4.25rem; margin: 0 auto; background: #fefefe; border-top: 0.0625rem solid #000; display: flex; align-items: center; justify-content: space-around; }
@@ -58,25 +58,6 @@
     <div class="gm-scroll" id="vega-map-scroll">
       <div class="gm-canvas" id="vega-map-canvas">
         <svg class="gm-map-svg" viewBox="-835.0 -940.0 1430.0 2065.0" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-      <clipPath id="gm-clip-0"><circle cx="-298.00" cy="-299.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-1"><circle cx="223.75" cy="-301.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-2"><circle cx="227.25" cy="35.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-3"><circle cx="227.25" cy="317.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-4"><circle cx="-513.00" cy="-809.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-5"><circle cx="-173.00" cy="-809.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-6"><circle cx="-294.50" cy="11.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-7"><circle cx="-648.00" cy="-121.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-8"><circle cx="-645.50" cy="167.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-9"><circle cx="-643.00" cy="582.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-10"><circle cx="-639.00" cy="890.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-11"><circle cx="-294.50" cy="371.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-12"><circle cx="-294.50" cy="698.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-13"><circle cx="224.75" cy="712.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-14"><circle cx="227.25" cy="1000.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-15"><circle cx="160.00" cy="-805.00" r="82.0"/></clipPath>
-      <clipPath id="gm-clip-16"><circle cx="469.00" cy="-805.00" r="82.0"/></clipPath>
-      </defs>
       <rect x="108.75" y="596.00" width="228.00" height="507.00" rx="34.20" fill="#ffffff" stroke="#000000" stroke-width="5.0"/>
       <rect x="108.75" y="-72.00" width="231.00" height="490.00" rx="34.65" fill="#ffffff" stroke="#000000" stroke-width="5.0"/>
       <rect x="-626.00" y="-924.00" width="564.00" height="230.00" rx="34.50" fill="#ffffff" stroke="#000000" stroke-width="4.0"/>
@@ -122,77 +103,77 @@
       <rect x="166.25" y="897.00" width="42.00" height="10.00" fill="#0050ef" stroke="#001dbc" stroke-width="5.0"/>
       <g data-vega-map-circle="0" style="cursor:pointer">
       <circle cx="-298.00" cy="-299.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip0.jpg" x="-380.00" y="-381.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-0)"/>
+      <image href="../grip_img/map_grip0.png" x="-380.00" y="-381.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="-298.00" cy="-299.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="1" style="cursor:pointer">
       <circle cx="223.75" cy="-301.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip1.jpg" x="141.75" y="-383.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-1)"/>
+      <image href="../grip_img/map_grip1.png" x="141.75" y="-383.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="223.75" cy="-301.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="2" style="cursor:pointer">
       <circle cx="227.25" cy="35.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip2.jpg" x="145.25" y="-47.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-2)"/>
+      <image href="../grip_img/map_grip2.png" x="145.25" y="-47.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="227.25" cy="35.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="3" style="cursor:pointer">
       <circle cx="227.25" cy="317.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip3.jpg" x="145.25" y="235.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-3)"/>
+      <image href="../grip_img/map_grip3.png" x="145.25" y="235.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="227.25" cy="317.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="4" style="cursor:pointer">
       <circle cx="-513.00" cy="-809.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip4.jpg" x="-595.00" y="-891.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-4)"/>
+      <image href="../grip_img/map_grip4.png" x="-595.00" y="-891.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="-513.00" cy="-809.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="5" style="cursor:pointer">
       <circle cx="-173.00" cy="-809.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip5.jpg" x="-255.00" y="-891.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-5)"/>
+      <image href="../grip_img/map_grip5.png" x="-255.00" y="-891.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="-173.00" cy="-809.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="6" style="cursor:pointer">
       <circle cx="-294.50" cy="11.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip6.jpg" x="-376.50" y="-71.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-6)"/>
+      <image href="../grip_img/map_grip6.png" x="-376.50" y="-71.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="-294.50" cy="11.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="7" style="cursor:pointer">
       <circle cx="-648.00" cy="-121.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip7.jpg" x="-730.00" y="-203.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-7)"/>
+      <image href="../grip_img/map_grip7.png" x="-730.00" y="-203.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="-648.00" cy="-121.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="8" style="cursor:pointer">
       <circle cx="-645.50" cy="167.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip8.jpg" x="-727.50" y="85.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-8)"/>
+      <image href="../grip_img/map_grip8.png" x="-727.50" y="85.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="-645.50" cy="167.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="9" style="cursor:pointer">
       <circle cx="-643.00" cy="582.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip9.jpg" x="-725.00" y="500.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-9)"/>
+      <image href="../grip_img/map_grip9.png" x="-725.00" y="500.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="-643.00" cy="582.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="10" style="cursor:pointer">
       <circle cx="-639.00" cy="890.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip10.jpg" x="-721.00" y="808.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-10)"/>
+      <image href="../grip_img/map_grip10.png" x="-721.00" y="808.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="-639.00" cy="890.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="11" style="cursor:pointer">
       <circle cx="-294.50" cy="371.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip11.jpg" x="-376.50" y="289.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-11)"/>
+      <image href="../grip_img/map_grip11.png" x="-376.50" y="289.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="-294.50" cy="371.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="12" style="cursor:pointer">
       <circle cx="-294.50" cy="698.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip12.jpg" x="-376.50" y="616.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-12)"/>
+      <image href="../grip_img/map_grip12.png" x="-376.50" y="616.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="-294.50" cy="698.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="13" style="cursor:pointer">
       <circle cx="224.75" cy="712.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip13.jpg" x="142.75" y="630.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-13)"/>
+      <image href="../grip_img/map_grip13.png" x="142.75" y="630.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="224.75" cy="712.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="14" style="cursor:pointer">
       <circle cx="227.25" cy="1000.00" r="82.0" fill="#f7f7f7"/>
-      <image href="../grip_img/map_grip14.jpg" x="145.25" y="918.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#gm-clip-14)"/>
+      <image href="../grip_img/map_grip14.png" x="145.25" y="918.00" width="164.0" height="164.0" preserveAspectRatio="xMidYMid meet"/>
       <circle cx="227.25" cy="1000.00" r="85.0" fill="none" stroke="#000000" stroke-width="6"/>
       </g>
       <g data-vega-map-circle="15">
@@ -312,6 +293,6 @@
     <div class="tab"><img src="./image/34c780e9c192084ce4ad4061e3a387e41c2f881c.png" alt=""><p>Мониторинг</p></div>
     <div class="tab"><img src="./image/6221b9cbaf8f17b28a732e1713ba222e21c4ffe9.png" alt=""><p>Настройки</p></div>
   </nav>
-  <script src="nav.js?v=94"></script>
+  <script src="nav.js?v=95"></script>
 </body>
 </html>
