@@ -255,12 +255,23 @@
     });
   }
 
+  function syncGripMapRing() {
+    var canvas = document.getElementById("vega-map-canvas");
+    if (!canvas) return;
+    var w = canvas.offsetWidth || 0;
+    if (w > 0) {
+      canvas.style.setProperty("--gm-ring", Math.max(3, Math.round(w * 16 / 1430)) + "px");
+    }
+  }
+
   function paintGripMap() {
+    syncGripMapRing();
     var active = bleState.grip;
     var nodes = document.querySelectorAll("[data-vega-map-circle]");
     for (var i = 0; i < nodes.length; i++) {
       var node = nodes[i];
       var on = active != null && String(active) === node.getAttribute("data-vega-map-circle");
+      if (node.classList) node.classList.toggle("is-active", on);
       var rings = node.querySelectorAll("circle");
       var ring = rings[rings.length - 1];
       if (!ring) continue;
@@ -2005,6 +2016,7 @@
           canvas.classList.remove("is-fit");
           canvas.style.width = lastRem + "rem";
         }
+        syncGripMapRing();
       }
     }, { passive: false });
     scroll.addEventListener("touchend", function (event) {
@@ -2045,6 +2057,7 @@
         canvas.style.width = gripMapWidthRem + "rem";
       }
     }
+    syncGripMapRing();
   }
 
   function ensureGripViewer() {
