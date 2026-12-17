@@ -10,7 +10,7 @@
     }).catch(function () {});
   }
 
-  var APP_VERSION = "1.0.0";
+  var APP_VERSION = "1.0.1";
 
   var ROUTES = {
     "Главная": "ProfileHandShacke.html",
